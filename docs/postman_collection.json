@@ -1,0 +1,113 @@
+{
+    "info": {
+      "name": "Library Management System API",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Auth",
+        "item": [
+          {
+            "name": "Register",
+            "request": {
+              "method": "POST",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"email\": \"librarian@library.com\",\n  \"password\": \"SecurePassword123\",\n  \"role\": \"LIBRARIAN\"\n}"
+              },
+              "url": { "host": ["localhost"], "port": "3000", "path": ["auth", "register"] }
+            }
+          },
+          {
+            "name": "Login",
+            "request": {
+              "method": "POST",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"email\": \"librarian@library.com\",\n  \"password\": \"SecurePassword123\"\n}"
+              },
+              "url": { "host": ["localhost"], "port": "3000", "path": ["auth", "login"] }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Genres",
+        "item": [
+          {
+            "name": "Get All Genres",
+            "request": {
+              "method": "GET",
+              "url": { "host": ["localhost"], "port": "3000", "path": ["genres"] }
+            }
+          },
+          {
+            "name": "Create Genre",
+            "request": {
+              "method": "POST",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" },
+                { "key": "Authorization", "value": "Bearer <TOKEN>" }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"name\": \"Science Fiction\",\n  \"description\": \"Futuristic sci-fi books\"\n}"
+              },
+              "url": { "host": ["localhost"], "port": "3000", "path": ["genres"] }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Books",
+        "item": [
+          {
+            "name": "Get Books (Filtered & Paginated)",
+            "request": {
+              "method": "GET",
+              "url": {
+                "host": ["localhost"],
+                "port": "3000",
+                "path": ["books"],
+                "query": [
+                  { "key": "page", "value": "1" },
+                  { "key": "limit", "value": "10" },
+                  { "key": "search", "value": "Dune" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "Create Book",
+            "request": {
+              "method": "POST",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" },
+                { "key": "Authorization", "value": "Bearer <TOKEN>" }
+              ],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"title\": \"Dune\",\n  \"author\": \"Frank Herbert\",\n  \"isbn\": \"978-0441172719\",\n  \"totalCopies\": 5,\n  \"genreId\": \"<GENRE_UUID>\"\n}"
+              },
+              "url": { "host": ["localhost"], "port": "3000", "path": ["books"] }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Users",
+        "item": [
+          {
+            "name": "Get User Profile",
+            "request": {
+              "method": "GET",
+              "header": [{ "key": "Authorization", "value": "Bearer <TOKEN>" }],
+              "url": { "host": ["localhost"], "port": "3000", "path": ["users", "profile"] }
+            }
+          }
+        ]
+      }
+    ]
+  }

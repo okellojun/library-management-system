@@ -1,5 +1,6 @@
 import { PrismaClient, Role } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import * as bcrypt from 'bcrypt';
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
@@ -18,11 +19,15 @@ async function main() {
   await prisma.genre.deleteMany();
   await prisma.user.deleteMany();
 
-  // Create Users
+  // Hash passwords for users
+  const hashedPassword = await bcrypt.hash('password123!', 10);
+
+  // Create Users with password
   const adminUser = await prisma.user.create({
     data: {
       email: 'librarian@library.com',
       name: 'Head Librarian',
+      password: hashedPassword,
       role: Role.LIBRARIAN,
     },
   });
@@ -31,6 +36,7 @@ async function main() {
     data: {
       email: 'patron@library.com',
       name: 'Book Enthusiast',
+      password: hashedPassword,
       role: Role.PATRON,
     },
   });

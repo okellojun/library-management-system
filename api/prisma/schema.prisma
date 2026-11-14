@@ -15,6 +15,7 @@ enum Role {
 model User {
   id        String   @id @default(uuid())
   email     String   @unique
+  password  String
   name      String?
   role      Role     @default(PATRON)
   createdAt DateTime @default(now())
@@ -38,6 +39,7 @@ model Book {
   author        String
   publishedYear Int?
   isbn          String?  @unique
+  totalCopies   Int @default(1)
   genreId       String
   genre         Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
   createdAt     DateTime @default(now())
