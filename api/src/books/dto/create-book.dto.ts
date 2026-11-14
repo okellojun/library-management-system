@@ -1,4 +1,4 @@
-import { IsString, IsEmpty, IsInt, Min, IsUUID } from 'class-validator'
+import { IsString, IsNotEmpty, IsInt, Min, IsUUID } from 'class-validator'
 
 export class CreateBookDto {
     @IsString()
