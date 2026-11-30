@@ -3,6 +3,7 @@ import { Injectable, BadRequestException, UnauthorizedException } from '@nestjs/
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
+import { Role } from "@prisma/client";
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 
@@ -22,7 +23,7 @@ export class AuthService {
             data: {
                 email: dto.email,
                 password: hashedPassword,
-                role: dto.role || 'MEMBER',
+                role: dto.role || 'PATRON',
             },
         });
 

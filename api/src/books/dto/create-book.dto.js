@@ -1,83 +1,42 @@
 "use strict";
-var __esDecorate = (this && this.__esDecorate) || function (ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers) {
-    function accept(f) { if (f !== void 0 && typeof f !== "function") throw new TypeError("Function expected"); return f; }
-    var kind = contextIn.kind, key = kind === "getter" ? "get" : kind === "setter" ? "set" : "value";
-    var target = !descriptorIn && ctor ? contextIn["static"] ? ctor : ctor.prototype : null;
-    var descriptor = descriptorIn || (target ? Object.getOwnPropertyDescriptor(target, contextIn.name) : {});
-    var _, done = false;
-    for (var i = decorators.length - 1; i >= 0; i--) {
-        var context = {};
-        for (var p in contextIn) context[p] = p === "access" ? {} : contextIn[p];
-        for (var p in contextIn.access) context.access[p] = contextIn.access[p];
-        context.addInitializer = function (f) { if (done) throw new TypeError("Cannot add initializers after decoration has completed"); extraInitializers.push(accept(f || null)); };
-        var result = (0, decorators[i])(kind === "accessor" ? { get: descriptor.get, set: descriptor.set } : descriptor[key], context);
-        if (kind === "accessor") {
-            if (result === void 0) continue;
-            if (result === null || typeof result !== "object") throw new TypeError("Object expected");
-            if (_ = accept(result.get)) descriptor.get = _;
-            if (_ = accept(result.set)) descriptor.set = _;
-            if (_ = accept(result.init)) initializers.unshift(_);
-        }
-        else if (_ = accept(result)) {
-            if (kind === "field") initializers.unshift(_);
-            else descriptor[key] = _;
-        }
-    }
-    if (target) Object.defineProperty(target, contextIn.name, descriptor);
-    done = true;
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-var __runInitializers = (this && this.__runInitializers) || function (thisArg, initializers, value) {
-    var useValue = arguments.length > 2;
-    for (var i = 0; i < initializers.length; i++) {
-        value = useValue ? initializers[i].call(thisArg, value) : initializers[i].call(thisArg);
-    }
-    return useValue ? value : void 0;
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateBookDto = void 0;
-var class_validator_1 = require("class-validator");
-var CreateBookDto = function () {
-    var _a;
-    var _title_decorators;
-    var _title_initializers = [];
-    var _title_extraInitializers = [];
-    var _author_decorators;
-    var _author_initializers = [];
-    var _author_extraInitializers = [];
-    var _isbn_decorators;
-    var _isbn_initializers = [];
-    var _isbn_extraInitializers = [];
-    var _totalCopies_decorators;
-    var _totalCopies_initializers = [];
-    var _totalCopies_extraInitializers = [];
-    var _genreId_decorators;
-    var _genreId_initializers = [];
-    var _genreId_extraInitializers = [];
-    return _a = /** @class */ (function () {
-            function CreateBookDto() {
-                this.title = __runInitializers(this, _title_initializers, void 0);
-                this.author = (__runInitializers(this, _title_extraInitializers), __runInitializers(this, _author_initializers, void 0));
-                this.isbn = (__runInitializers(this, _author_extraInitializers), __runInitializers(this, _isbn_initializers, void 0));
-                this.totalCopies = (__runInitializers(this, _isbn_extraInitializers), __runInitializers(this, _totalCopies_initializers, void 0));
-                this.genreId = (__runInitializers(this, _totalCopies_extraInitializers), __runInitializers(this, _genreId_initializers, void 0));
-                __runInitializers(this, _genreId_extraInitializers);
-            }
-            return CreateBookDto;
-        }()),
-        (function () {
-            var _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(null) : void 0;
-            _title_decorators = [(0, class_validator_1.IsString)(), (0, class_validator_1.IsNotEmpty)()];
-            _author_decorators = [(0, class_validator_1.IsString)(), (0, class_validator_1.IsNotEmpty)()];
-            _isbn_decorators = [(0, class_validator_1.IsString)(), (0, class_validator_1.IsNotEmpty)()];
-            _totalCopies_decorators = [(0, class_validator_1.IsInt)(), (0, class_validator_1.Min)(0)];
-            _genreId_decorators = [(0, class_validator_1.IsUUID)(), (0, class_validator_1.IsNotEmpty)()];
-            __esDecorate(null, null, _title_decorators, { kind: "field", name: "title", static: false, private: false, access: { has: function (obj) { return "title" in obj; }, get: function (obj) { return obj.title; }, set: function (obj, value) { obj.title = value; } }, metadata: _metadata }, _title_initializers, _title_extraInitializers);
-            __esDecorate(null, null, _author_decorators, { kind: "field", name: "author", static: false, private: false, access: { has: function (obj) { return "author" in obj; }, get: function (obj) { return obj.author; }, set: function (obj, value) { obj.author = value; } }, metadata: _metadata }, _author_initializers, _author_extraInitializers);
-            __esDecorate(null, null, _isbn_decorators, { kind: "field", name: "isbn", static: false, private: false, access: { has: function (obj) { return "isbn" in obj; }, get: function (obj) { return obj.isbn; }, set: function (obj, value) { obj.isbn = value; } }, metadata: _metadata }, _isbn_initializers, _isbn_extraInitializers);
-            __esDecorate(null, null, _totalCopies_decorators, { kind: "field", name: "totalCopies", static: false, private: false, access: { has: function (obj) { return "totalCopies" in obj; }, get: function (obj) { return obj.totalCopies; }, set: function (obj, value) { obj.totalCopies = value; } }, metadata: _metadata }, _totalCopies_initializers, _totalCopies_extraInitializers);
-            __esDecorate(null, null, _genreId_decorators, { kind: "field", name: "genreId", static: false, private: false, access: { has: function (obj) { return "genreId" in obj; }, get: function (obj) { return obj.genreId; }, set: function (obj, value) { obj.genreId = value; } }, metadata: _metadata }, _genreId_initializers, _genreId_extraInitializers);
-            if (_metadata) Object.defineProperty(_a, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
-        })(),
-        _a;
-}();
+const class_validator_1 = require("class-validator");
+class CreateBookDto {
+}
 exports.CreateBookDto = CreateBookDto;
+__decorate([
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], CreateBookDto.prototype, "title", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], CreateBookDto.prototype, "author", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], CreateBookDto.prototype, "isbn", void 0);
+__decorate([
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(0),
+    __metadata("design:type", Number)
+], CreateBookDto.prototype, "totalCopies", void 0);
+__decorate([
+    (0, class_validator_1.IsUUID)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], CreateBookDto.prototype, "genreId", void 0);
+//# sourceMappingURL=create-book.dto.js.map

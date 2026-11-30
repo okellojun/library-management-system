@@ -37,14 +37,8 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var client_1 = require("@prisma/client");
-var adapter_pg_1 = require("@prisma/adapter-pg");
 var bcrypt = require("bcrypt");
-var adapter = new adapter_pg_1.PrismaPg({
-    connectionString: process.env.DATABASE_URL,
-});
-var prisma = new client_1.PrismaClient({
-    adapter: adapter,
-});
+var prisma = new client_1.PrismaClient();
 function main() {
     return __awaiter(this, void 0, void 0, function () {
         var hashedPassword, adminUser, patronUser, sciFi, fantasy, mystery, history, booksData, _i, booksData_1, book, sampleBook;

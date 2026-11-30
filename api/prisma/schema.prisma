@@ -1,6 +1,6 @@
 datasource db {
   provider = "postgresql"
-  
+  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -12,15 +12,31 @@ enum Role {
   LIBRARIAN
 }
 
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  BORROWED
+  RETURNED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  password  String
-  name      String?
-  role      Role     @default(PATRON)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  reviews   Review[]
+  id             String          @id @default(uuid())
+  email          String          @unique
+  password       String
+  name           String?
+  role           Role            @default(PATRON)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  reviews        Review[]
+  borrowRequests BorrowRequest[]
+  bookings       Booking[]
 
   @@map("users")
 }
@@ -34,24 +50,25 @@ model Genre {
 }
 
 model Book {
-  id            String   @id @default(uuid())
-  title         String
-  author        String
-  publishedYear Int?
-  isbn          String?  @unique
-  totalCopies   Int @default(1)
-  genreId       String
-  genre         Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  reviews       Review[]
+  id             String          @id @default(uuid())
+  title          String
+  author         String
+  publishedYear  Int?
+  isbn           String?         @unique
+  totalCopies    Int             @default(1)
+  genreId        String
+  genre          Genre           @relation(fields: [genreId], references: [id], onDelete: Restrict)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  reviews        Review[]
+  borrowRequests BorrowRequest[]
 
   @@map("books")
 }
 
 model Review {
   id        String   @id @default(uuid())
-  rating    Int      // 1 to 5 scale
+  rating    Int // 1 to 5 scale
   comment   String?
   bookId    String
   book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
@@ -60,4 +77,57 @@ model Review {
   createdAt DateTime @default(now())
 
   @@map("reviews")
+}
+
+model BorrowRequest {
+  id          String       @id @default(uuid())
+  userId      String
+  bookId      String
+  status      BorrowStatus @default(PENDING)
+  requestedAt DateTime     @default(now())
+  dueDate     DateTime?
+  returnedAt  DateTime?
+  fineAmount  Float        @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+  @@map("borrow_requests")
+}
+
+model Space {
+  id        String    @id @default(uuid())
+  name      String
+  location  String?
+  capacity  Int       @default(1)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  bookings  Booking[]
+
+  @@map("spaces")
+}
+
+model Booking {
+  id        String        @id @default(uuid())
+  userId    String
+  spaceId   String
+  date      DateTime      @db.Date
+  startTime String
+  endTime   String
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space Space @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+
+  @@index([spaceId, date])
+  @@index([userId])
+  @@index([status])
+  @@map("bookings")
 }
