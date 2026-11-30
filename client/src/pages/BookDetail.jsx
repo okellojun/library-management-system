@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { apiRequest } from '../lib/api.js';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 
 export default function BookDetail() {
   const { id } = useParams();
   const [book, setBook] = useState(null);
+  const { books: readingList, addBook, removeBook, } = useReadingList();
+  const isSaved = readingList.some((item) => item.id === book?.id);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
 
@@ -41,6 +44,23 @@ export default function BookDetail() {
             <div><dt>ISBN</dt><dd>{book.isbn || 'Not specified'}</dd></div>
             <div><dt>LIBRARY COPIES</dt><dd>{book.totalCopies} {book.totalCopies === 1 ? 'copy' : 'copies'}</dd></div>
           </dl>
+          <button
+            className="button button-dark"
+            type="button"
+            onClick={() =>
+              isSaved
+                ? removeBook(book.id)
+                : addBook({
+                  id: book.id,
+                  title: book.title,
+                  author: book.author,
+                })
+            }
+          >
+            {isSaved
+              ? 'Remove from reading list'
+              : 'Add to reading list'}
+          </button>
           <Link className="button button-dark detail-button" to="/">Continue exploring <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
